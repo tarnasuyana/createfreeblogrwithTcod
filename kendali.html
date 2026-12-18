@@ -1,8 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"></head>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body><div id="tampilan"></div>
 <script>
-fetch("mesin.tcod").then(r=>r.text()).then(kodeTCOD=>{
-  let kodeJalan = kodeTCOD.replaceAll("TETAPTcod","const").replaceAll("UBAHTcod","let").replaceAll("FTcod","function").replaceAll("JIKATcod","if").replaceAll("LAINNYATcod","else").replaceAll("RTcod","return").replaceAll("BARUTcod","new");
-  eval(kodeJalan); JALANKAN_TCOD("ruangkendali.tcod");
-});
+fetch("gaya.tcod").then(r=>r.text()).then(g=>{ let s=document.createElement("style"); s.innerHTML=g; document.head.appendChild(s); });
+fetch("mesin.tcod").then(r=>r.text()).then(kode=>{ eval(kode); JALANKAN_TCOD("ruangkendali.tcod"); });
 </script></body></html>
