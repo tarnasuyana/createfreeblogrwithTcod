@@ -1,56 +1,26 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLOG TARNA</title>
-<style>
-body{font-family:sans-serif;background:#fffbe6;margin:0;padding:0}
-.kepala{background:#ff6600;color:white;padding:25px;text-align:center}
-.kotak{background:white;padding:15px;border-radius:12px;margin:15px;box-shadow:0 2px 5px #ddd}
-img{width:100%;border-radius:10px}
-button{background:#ff6600;color:white;border:none;padding:10px 15px;border-radius:8px;margin-top:5px}
-.kaki{text-align:center;padding:20px;color:#888;font-size:13px}
-</style>
-</head>
-<body>
-<div class="kepala"><h1 id="kepala">BLOG TARNA</h1><p id="tanda"></p></div>
-<div id="beritaBaru"></div>
-<div id="beritaLama"></div>
-<div class="kaki" id="kaki"></div>
-
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BLOG TARNA</title>
+<style>body{margin:0;background:#fffbe6;color:#000;color-scheme:light;font-family:sans-serif}.kepala{background:#b00000;color:#fff;text-align:center;padding:25px 15px;font-size:28px;font-weight:bold}.bungkus{max-width:480px;margin:0 auto;padding:12px}.kartu{background:#fff;padding:16px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,0.1);color:#000}.kartu h2{margin:0 0 8px 0;font-size:20px;color:#000}.kartu p{font-size:16px;line-height:1.6;color:#333}.kartu img{width:100%;border-radius:10px;margin:8px 0}.kartu small{color:#888}.btn{background:#b00000;color:#fff;padding:10px 16px;border:none;border-radius:8px;font-weight:bold;margin-top:8px}</style>
+</head><body>
+<div class="kepala">BLOG TARNA</div>
+<div class="bungkus"><div id="daftar"></div></div>
 <script>
-// BAGIAN 1: BACA rumah.tcod - BERITA LAMA
-fetch("rumah.tcod").then(r=>r.text()).then(t=>{
-  let lines = t.split("\n");
-  let html = "";
+let daftar = JSON.parse(localStorage.getItem("berita_tcod") || "[]");
+let h = "";
+if(daftar.length==0) h="<div class='kartu'><p>Belum ada berita.</p></div>";
+daftar.forEach((b)=>{
   let isi = "";
-  lines.forEach(baris=>{
-    if(baris.startsWith("KEPALA:")) document.getElementById("kepala").innerText = baris.replace("KEPALA:","");
-    if(baris.startsWith("TANDA JUDUL:")) document.getElementById("tanda").innerText = baris.replace("TANDA JUDUL:","");
-    if(baris.startsWith("KAKI:")) document.getElementById("kaki").innerText = baris.replace("KAKI:","");
-    if(baris.startsWith("JUDUL:")) html += "<div class='kotak'><h2>"+baris.replace("JUDUL:","")+"</h2>";
-    if(baris.startsWith("GAMBAR:")) html += "<img src='"+baris.replace("GAMBAR:","").trim()+"'>";
-    if(baris.startsWith("ISI:")) html += "<p>"+baris.replace("ISI:","")+"</p><button onclick=\"baca(this)\">🔊 BACAKAN</button>";
-    if(baris.startsWith("TANGGAL:")) html += "<br><small>"+baris.replace("TANGGAL:","")+"</small></div>";
-  });
-  document.getElementById("beritaLama").innerHTML = html;
+  // BACA BLOK! Kalo ada blok, pake blok! Kalo masih lama, pake isi!
+  if(b.blok && Array.isArray(b.blok)){
+    b.blok.forEach(x=>{
+      if(!x || !x.isi || x.isi==="undefined") return;
+      if(x.tipe=="ISI") isi += "<p>"+x.isi+"</p>";
+      if(x.tipe=="GAMBAR") isi += "<img src='"+x.isi+"'>";
+    });
+  } else if(b.isi && b.isi!=="undefined"){
+    isi = "<p>"+b.isi+"</p>";
+  }
+  if(!isi) isi = "<p>(Klik EDIT di Ruangkendali untuk isi tulisan)</p>";
+  h += "<div class='kartu'><h2>"+(b.judul||"")+"</h2>"+isi+"<br><button class='btn' onclick='alert(`"+(b.judul||"")+"`)'>🔊 BACAKAN</button><br><small>"+(b.tanggal||"")+" - BARU DARI RUANGKENDALI</small></div>";
 });
-
-function baca(btn){
-  let teks = btn.parentElement.innerText;
-  let suara = new SpeechSynthesisUtterance(teks);
-  suara.lang = "id-ID";
-  speechSynthesis.speak(suara);
-}
-
-// BAGIAN 2: BACA BERITA DARI RUANGKENDALI - LANGSUNG MUNCUL!
-let simpan = JSON.parse(localStorage.getItem("berita_tcod")||"[]");
-let htmlBaru = "";
-simpan.forEach(b=>{
-  htmlBaru += "<div class='kotak'><h2>"+b.judul+"</h2>" + (b.gambar?'<img src="'+b.gambar+'">':"") + "<p>"+b.isi+"</p><button onclick=\"baca(this)\">🔊 BACAKAN</button><br><small>"+b.tanggal+" - BARU DARI RUANGKENDALI</small></div>";
-});
-document.getElementById("beritaBaru").innerHTML = htmlBaru;
-</script>
-</body>
-</html>
+document.getElementById("daftar").innerHTML = h;
+</script></body></html>
