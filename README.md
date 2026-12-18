@@ -14,3 +14,27 @@ Di TCOD, perintahnya pakai kata-kata Indonesia yang gampang diingat.
 - **Tujuan:** Bikin komputer ngerti Bahasa Indonesia
 
 ## Contoh Bahasa TCOD
+Gampang kan? Tidak ada `function`, tidak ada `const`, tidak ada kamus bule.
+Cuma `KEPALA:`, `TANDA:`, `KAKI:`.
+
+## File-nya Cuma 5!
+
+1. `kendali.html` - Dapur Ruang Kendali
+2. `tcod.html` - Dapur Beranda
+3. `gaya.tcod` - Baju / Gaya TCOD
+4. `ruangkendali.tcod` - Tulisan Ruang Kendali
+5. `beranda.tcod` - Tulisan Beranda
+
+## Fitur TCOD
+- ✅ Posting + Edit + Hapus + Preview
+- ✅ Suara Bacakan + Stop
+- ✅ Paragraf menjorok kayak buku dongeng
+- ✅ Beranda + Ruang Kendali rapi, seukuran HP
+
+## Dongeng Pertama TCOD
+**Si Kancil Balapan Dengan Kura-Kura**
+Dongeng pertama yang tayang di Blog TCOD.
+
+---
+Dibuat dengan ❤️ oleh Tarna Suyana.
+TCOD - Bahasa Komputer Buatan Indonesia.
