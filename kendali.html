@@ -1,5 +1,8 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"></head>
 <body><div id="tampilan"></div>
 <script>
-fetch("mesin.tcod").then(r=>r.text()).then(kode=>{ eval(kode); JALANKAN_TCOD("ruangkendali.tcod"); });
+fetch("mesin.tcod").then(r=>r.text()).then(kodeTCOD=>{
+  let kodeJalan = kodeTCOD.replaceAll("TETAPTcod","const").replaceAll("UBAHTcod","let").replaceAll("FTcod","function").replaceAll("JIKATcod","if").replaceAll("LAINNYATcod","else").replaceAll("RTcod","return").replaceAll("BARUTcod","new");
+  eval(kodeJalan); JALANKAN_TCOD("ruangkendali.tcod");
+});
 </script></body></html>
