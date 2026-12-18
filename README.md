@@ -13,11 +13,14 @@ Di TCOD, perintahnya pakai kata-kata Indonesia yang gampang diingat.
 - **Tujuan:** Bikin komputer ngerti Bahasa Indonesia
 - # TCOD - Tarnacodes
 
+## 🌐 LIHAT BLOG NYA LANGSUNG! KLIK DI sini
+# TCOD - Tarnacodes
+
 ## 🌐 LIHAT BLOG NYA LANGSUNG! KLIK DI SINI!
 
-**👉 Beranda:** https://tarnasuyana.github.io/createfreeblogwithTcod/
+**👉 [Buka Beranda Blog Tarna](https://tarnasuyana.github.io/createfreeblogwithTcod/)**
+**👉 [Buka Ruang Kendali](https://tarnasuyana.github.io/createfreeblogwithTcod/kendali.html)**
 
-**👉 Ruang Kendali:** https://tarnasuyana.github.io/createfreeblogwithTcod/kendali
 
 ---
 
