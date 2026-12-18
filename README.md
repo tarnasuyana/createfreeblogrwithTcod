@@ -15,8 +15,9 @@ Di TCOD, perintahnya pakai kata-kata Indonesia yang gampang diingat.
 
 ## 🌐 LIHAT BLOG NYA LANGSUNG! KLIK DI SINI!
 
-**👉 Beranda:** https://tarnasuyana.github.io/createfreeblogwithTcod/tcod.html
-**👉 Ruang Kendali:** https://tarnasuyana.github.io/createfreeblogwithTcod/kendali.html
+**👉 Beranda:** https://tarnasuyana.github.io/createfreeblogwithTcod/
+
+**👉 Ruang Kendali:** https://tarnasuyana.github.io/createfreeblogwithTcod/kendali
 
 ---
 
