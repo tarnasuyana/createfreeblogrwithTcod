@@ -1,40 +1,56 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{font-family:sans-serif;margin:0;background:#fffbe6}header{background:#ff6600;color:white;padding:20px;text-align:center}footer{background:#333;color:white;padding:15px;text-align:center} .card{background:white;margin:15px;padding:15px;border-radius:12px} button{background:#ff6600;color:white;border:none;padding:10px;border-radius:8px}</style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLOG TARNA</title>
+<style>
+body{font-family:sans-serif;background:#fffbe6;margin:0;padding:0}
+.kepala{background:#ff6600;color:white;padding:25px;text-align:center}
+.kotak{background:white;padding:15px;border-radius:12px;margin:15px;box-shadow:0 2px 5px #ddd}
+img{width:100%;border-radius:10px}
+button{background:#ff6600;color:white;border:none;padding:10px 15px;border-radius:8px;margin-top:5px}
+.kaki{text-align:center;padding:20px;color:#888;font-size:13px}
+</style>
 </head>
 <body>
-<header><h1 id="kepala"></h1><p id="tanda"></p></header>
-<div id="rumah"></div>
-<footer id="kaki"></footer>
+<div class="kepala"><h1 id="kepala">BLOG TARNA</h1><p id="tanda"></p></div>
+<div id="beritaBaru"></div>
+<div id="beritaLama"></div>
+<div class="kaki" id="kaki"></div>
+
 <script>
-async function baca(nama){ let r=await fetch(nama); return await r.text(); }
-async function jalan(){
-  let kepala = await baca("kepala.tcod");
-  kepala.split("\n").forEach(b=>{
-    if(b.startsWith("KEPALA:")) document.getElementById("kepala").innerText=b.replace("KEPALA:","");
-    if(b.startsWith("TANDA JUDUL:")) document.getElementById("tanda").innerText=b.replace("TANDA JUDUL:","");
+// BAGIAN 1: BACA rumah.tcod - BERITA LAMA
+fetch("rumah.tcod").then(r=>r.text()).then(t=>{
+  let lines = t.split("\n");
+  let html = "";
+  let isi = "";
+  lines.forEach(baris=>{
+    if(baris.startsWith("KEPALA:")) document.getElementById("kepala").innerText = baris.replace("KEPALA:","");
+    if(baris.startsWith("TANDA JUDUL:")) document.getElementById("tanda").innerText = baris.replace("TANDA JUDUL:","");
+    if(baris.startsWith("KAKI:")) document.getElementById("kaki").innerText = baris.replace("KAKI:","");
+    if(baris.startsWith("JUDUL:")) html += "<div class='kotak'><h2>"+baris.replace("JUDUL:","")+"</h2>";
+    if(baris.startsWith("GAMBAR:")) html += "<img src='"+baris.replace("GAMBAR:","").trim()+"'>";
+    if(baris.startsWith("ISI:")) html += "<p>"+baris.replace("ISI:","")+"</p><button onclick=\"baca(this)\">🔊 BACAKAN</button>";
+    if(baris.startsWith("TANGGAL:")) html += "<br><small>"+baris.replace("TANGGAL:","")+"</small></div>";
   });
-  let kaki = await baca("kaki.tcod");
-  kaki.split("\n").forEach(b=>{
-    if(b.startsWith("KAKI:")) document.getElementById("kaki").innerText=b.replace("KAKI:","");
-  });
-  let rumah = await baca("rumah.tcod");
-  let judul="", isi="", tanggal="";
-  let wadah=document.getElementById("rumah");
-  rumah.split("\n").forEach(b=>{
-    if(b.startsWith("JUDUL:")) judul=b.replace("JUDUL:","");
-    if(b.startsWith("ISI:")) isi=b.replace("ISI:","");
-    if(b.startsWith("TANGGAL:")) tanggal=b.replace("TANGGAL:","");
-    if(b.startsWith("SELESAI BERITA")){
-      let d=document.createElement("div"); d.className="card";
-      d.innerHTML=`<h2>${judul}</h2><small>${tanggal}</small><p>${isi}</p><button onclick="bacakan('${judul}. ${isi}')">🔊 BACAKAN</button>`;
-      wadah.appendChild(d); judul=""; isi=""; tanggal="";
-    }
-  });
+  document.getElementById("beritaLama").innerHTML = html;
+});
+
+function baca(btn){
+  let teks = btn.parentElement.innerText;
+  let suara = new SpeechSynthesisUtterance(teks);
+  suara.lang = "id-ID";
+  speechSynthesis.speak(suara);
 }
-function bacakan(t){speechSynthesis.cancel();let s=new SpeechSynthesisUtterance(t);s.lang="id-ID";speechSynthesis.speak(s);}
-jalan();
+
+// BAGIAN 2: BACA BERITA DARI RUANGKENDALI - LANGSUNG MUNCUL!
+let simpan = JSON.parse(localStorage.getItem("berita_tcod")||"[]");
+let htmlBaru = "";
+simpan.forEach(b=>{
+  htmlBaru += "<div class='kotak'><h2>"+b.judul+"</h2>" + (b.gambar?'<img src="'+b.gambar+'">':"") + "<p>"+b.isi+"</p><button onclick=\"baca(this)\">🔊 BACAKAN</button><br><small>"+b.tanggal+" - BARU DARI RUANGKENDALI</small></div>";
+});
+document.getElementById("beritaBaru").innerHTML = htmlBaru;
 </script>
 </body>
 </html>
