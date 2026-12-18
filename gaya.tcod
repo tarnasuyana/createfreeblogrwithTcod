@@ -1,0 +1,12 @@
+/* GAYA TCOD */
+.kotakTcod{background:#fff;padding:14px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin:12px 0}
+.judulTcod{font-size:20px;color:#000;margin:0 0 8px 0}
+.isiTcod{font-size:16px;line-height:1.6;color:#333}
+.formTcod{width:100%;padding:14px;font-size:16px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;background:#fff;color:#000}
+.formBesarTcod{min-height:200px}
+.tombolTcod{padding:14px;border:none;border-radius:10px;color:#fff;font-weight:bold;font-size:15px;width:100%}
+.tombolBiruTcod{background:#007bff}
+.tombolHijauTcod{background:#00aa55}
+.tombolOrangeTcod{background:#ff6600}
+.bungkusTcod{max-width:480px;margin:0 auto;padding:12px;background:#fffbe6;min-height:100vh}
+.kepalaTcod{background:#b00000;color:#fff;text-align:center;padding:25px;font-size:28px;font-weight:bold}
