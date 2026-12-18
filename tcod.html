@@ -3,8 +3,12 @@
 <script>
 fetch("gaya.tcod").then(r=>r.text()).then(g=>{let s=document.createElement("style");s.innerHTML=g;document.head.appendChild(s);});
 const D=(id)=>document.getElementById(id);
-let teks={KEPALA:"BLOG TARNA",TANDA:"",BACA:"🔊 BACAKAN",RUANG:"🔧 RUANGKENDALI",KOSONG:"Belum ada berita.",KAKI:""};
-fetch("beranda.tcod").then(r=>r.text()).then(t=>{
+let teks={KEPALA:"BLOG TARNA",TANDA:"BERITA TERBARU DARI RUANGKENDALI",BACA:"🔊 BACAKAN",RUANG:"🔧 RUANGKENDALI",KOSONG:"Belum ada berita.",KAKI:"© 2026 BLOG TARNA - DIBUAT PAKE TCOD"};
+async function ambilTcod(nama){ try{ let r=await fetch(nama); if(!r.ok) return ""; return await r.text(); }catch(e){ return ""; } }
+(async()=>{
+  let t=await ambilTcod("beranda.tcod");
+  if(!t) t=await ambilTcod("rumah.tcod");
+  if(!t) t=await ambilTcod("kaki.tcod");
   t.split("\n").forEach(b=>{
     if(b.startsWith("KEPALA:")) teks.KEPALA=b.replace("KEPALA:","");
     if(b.startsWith("TANDA:")) teks.TANDA=b.replace("TANDA:","");
@@ -17,18 +21,14 @@ fetch("beranda.tcod").then(r=>r.text()).then(t=>{
   let h='<div class="kepalaTcod">'+teks.KEPALA+'</div><div class="bungkusTcod"><p style="text-align:center;color:#555;font-size:13px">'+teks.TANDA+'</p><div id="daftar"></div><button onclick="window.location.href=\'kendali.html\'" class="tombolTcod" style="background:#333;margin-top:12px">'+teks.RUANG+'</button><p style="text-align:center;color:#888;font-size:12px;margin-top:16px">'+teks.KAKI+'</p></div>';
   D("tampilan").innerHTML=h;
   let dh="";
-  if(daftar.length==0) dh="<div class='kotakTcod'><p>"+teks.KOSONG+"</p></div>";
+  if(daftar.length==0) dh="<div class='kotakTcod'><p>"+teks.KOSONG+"</p><p style='font-size:12px;color:#888'>Cek: Posting harus dari alamat yang sama! Kalau posting dari file lain, berita gak kebaca!</p></div>";
   daftar.forEach((b,idx)=>{
     let isi="";
-    (b.blok||[]).forEach(x=>{
-      if(!x||!x.isi) return;
-      if(x.tipe=="ISI") isi+="<p class='isiTcod'>"+x.isi+"</p>";
-      if(x.tipe=="GAMBAR") isi+="<img src='"+x.isi+"' style='width:100%;border-radius:10px;margin:8px 0'>";
-    });
-    if(!isi) isi="<p>(Klik EDIT di Ruangkendali untuk isi tulisan)</p>";
+    (b.blok||[]).forEach(x=>{ if(!x||!x.isi) return; if(x.tipe=="ISI") isi+="<p class='isiTcod'>"+x.isi+"</p>"; if(x.tipe=="GAMBAR") isi+="<img src='"+x.isi+"' style='width:100%;border-radius:10px;margin:8px 0'>"; });
+    if(!isi) isi="<p>(Klik EDIT di Ruangkendali)</p>";
     dh+="<div class='kotakTcod'><h2 class='judulTcod'>"+(b.judul||"")+"</h2>"+isi+"<button data-baca='"+idx+"' class='btnBaca tombolTcod tombolBiruTcod' style='margin-top:8px'>"+teks.BACA+"</button><br><small style='color:#888'>"+(b.tanggal||"")+"</small></div>";
   });
   D("daftar").innerHTML=dh;
-  document.querySelectorAll(".btnBaca").forEach(el=>{ el.onclick=()=>{ let b=daftar[Number(el.getAttribute("data-baca"))]; let teksBaca=(b.judul||"")+". "; (b.blok||[]).forEach(x=>{ if(x.tipe=="ISI") teksBaca+=x.isi+" "; }); let u=new SpeechSynthesisUtterance(teksBaca); u.lang="id-ID"; speechSynthesis.speak(u); }; });
-});
+  document.querySelectorAll(".btnBaca").forEach(el=>{ el.onclick=()=>{ let b=daftar[Number(el.getAttribute("data-baca"))]; let tb=(b.judul||"")+". "; (b.blok||[]).forEach(x=>{ if(x.tipe=="ISI") tb+=x.isi+" "; }); let u=new SpeechSynthesisUtterance(tb); u.lang="id-ID"; speechSynthesis.speak(u); }; });
+})();
 </script></body></html>
