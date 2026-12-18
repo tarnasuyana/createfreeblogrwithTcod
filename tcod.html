@@ -3,12 +3,13 @@
 <script>
 fetch("gaya.tcod").then(r=>r.text()).then(g=>{let s=document.createElement("style");s.innerHTML=g;document.head.appendChild(s);});
 const D=(id)=>document.getElementById(id);
-let teks={KEPALA:"BLOG TARNA",TANDA:"BERITA TERBARU DARI RUANGKENDALI",BACA:"🔊 BACAKAN",RUANG:"🔧 RUANGKENDALI",KOSONG:"Belum ada berita.",KAKI:"© 2026 BLOG TARNA - DIBUAT PAKE TCOD"};
+let teks={KEPALA:"BLOG TARNA",TANDA:"",BACA:"🔊 BACAKAN",STOP:"⏹️ STOP",RUANG:"🔧 RUANGKENDALI",KOSONG:"Belum ada berita.",KAKI:"© 2026 BLOG TARNA - DIBUAT PAKE TCOD"};
+function potongParagrafTcod(teksIsi){
+  return String(teksIsi||"").split("\n").map(p=>p.trim()).filter(p=>p!=="").map(p=>"<p class='paragrafTcod'>"+p+"</p>").join("");
+}
 async function ambilTcod(nama){ try{ let r=await fetch(nama); if(!r.ok) return ""; return await r.text(); }catch(e){ return ""; } }
 (async()=>{
-  let t=await ambilTcod("beranda.tcod");
-  if(!t) t=await ambilTcod("rumah.tcod");
-  if(!t) t=await ambilTcod("kaki.tcod");
+  let t=await ambilTcod("beranda.tcod"); if(!t) t=await ambilTcod("rumah.tcod");
   t.split("\n").forEach(b=>{
     if(b.startsWith("KEPALA:")) teks.KEPALA=b.replace("KEPALA:","");
     if(b.startsWith("TANDA:")) teks.TANDA=b.replace("TANDA:","");
@@ -21,14 +22,15 @@ async function ambilTcod(nama){ try{ let r=await fetch(nama); if(!r.ok) return "
   let h='<div class="kepalaTcod">'+teks.KEPALA+'</div><div class="bungkusTcod"><p style="text-align:center;color:#555;font-size:13px">'+teks.TANDA+'</p><div id="daftar"></div><button onclick="window.location.href=\'kendali.html\'" class="tombolTcod" style="background:#333;margin-top:12px">'+teks.RUANG+'</button><p style="text-align:center;color:#888;font-size:12px;margin-top:16px">'+teks.KAKI+'</p></div>';
   D("tampilan").innerHTML=h;
   let dh="";
-  if(daftar.length==0) dh="<div class='kotakTcod'><p>"+teks.KOSONG+"</p><p style='font-size:12px;color:#888'>Cek: Posting harus dari alamat yang sama! Kalau posting dari file lain, berita gak kebaca!</p></div>";
+  if(daftar.length==0) dh="<div class='kotakTcod'><p>"+teks.KOSONG+"</p></div>";
   daftar.forEach((b,idx)=>{
     let isi="";
-    (b.blok||[]).forEach(x=>{ if(!x||!x.isi) return; if(x.tipe=="ISI") isi+="<p class='isiTcod'>"+x.isi+"</p>"; if(x.tipe=="GAMBAR") isi+="<img src='"+x.isi+"' style='width:100%;border-radius:10px;margin:8px 0'>"; });
+    (b.blok||[]).forEach(x=>{ if(!x||!x.isi) return; if(x.tipe=="ISI") isi+=potongParagrafTcod(x.isi); if(x.tipe=="GAMBAR") isi+="<img src='"+x.isi+"' style='width:100%;border-radius:10px;margin:8px 0'>"; });
     if(!isi) isi="<p>(Klik EDIT di Ruangkendali)</p>";
-    dh+="<div class='kotakTcod'><h2 class='judulTcod'>"+(b.judul||"")+"</h2>"+isi+"<button data-baca='"+idx+"' class='btnBaca tombolTcod tombolBiruTcod' style='margin-top:8px'>"+teks.BACA+"</button><br><small style='color:#888'>"+(b.tanggal||"")+"</small></div>";
+    dh+="<div class='kotakTcod'><h2 class='judulTcod'>"+(b.judul||"")+"</h2>"+isi+"<div style='display:flex;gap:8px'><button data-baca='"+idx+"' class='btnBaca tombolTcod tombolBiruTcod' style='flex:1'>"+teks.BACA+"</button><button data-stop='"+idx+"' class='btnStop tombolTcod' style='flex:1;background:#333'>"+teks.STOP+"</button></div><br><small style='color:#888'>"+(b.tanggal||"")+"</small></div>";
   });
   D("daftar").innerHTML=dh;
-  document.querySelectorAll(".btnBaca").forEach(el=>{ el.onclick=()=>{ let b=daftar[Number(el.getAttribute("data-baca"))]; let tb=(b.judul||"")+". "; (b.blok||[]).forEach(x=>{ if(x.tipe=="ISI") tb+=x.isi+" "; }); let u=new SpeechSynthesisUtterance(tb); u.lang="id-ID"; speechSynthesis.speak(u); }; });
+  document.querySelectorAll(".btnBaca").forEach(el=>{ el.onclick=()=>{ speechSynthesis.cancel(); let b=daftar[Number(el.getAttribute("data-baca"))]; let tb=(b.judul||"")+". "; (b.blok||[]).forEach(x=>{ if(x.tipe=="ISI") tb+=x.isi+" "; }); let u=new SpeechSynthesisUtterance(tb); u.lang="id-ID"; speechSynthesis.speak(u); }; });
+  document.querySelectorAll(".btnStop").forEach(el=>{ el.onclick=()=>{ speechSynthesis.cancel(); alert("Suara dihentikan!"); }; });
 })();
 </script></body></html>
