@@ -1,4 +1,3 @@
-# createfreeblogrwithTcod
 # TCOD - Tarnacodes
 
 **TCOD adalah Tarnacodes.**
@@ -14,6 +13,12 @@ Di TCOD, perintahnya pakai kata-kata Indonesia yang gampang diingat.
 - **Tujuan:** Bikin komputer ngerti Bahasa Indonesia
 
 ## Contoh Bahasa TCOD
+
+    KEPALA:BLOG TARNA
+    TANDA:BERITA TERBARU DARI RUANGKENDALI
+    TOMBOL BACA:🔊 BACAKAN
+    KAKI:© 2026 BLOG TARNA - DIBUAT PAKE TCOD
+
 Gampang kan? Tidak ada `function`, tidak ada `const`, tidak ada kamus bule.
 Cuma `KEPALA:`, `TANDA:`, `KAKI:`.
 
