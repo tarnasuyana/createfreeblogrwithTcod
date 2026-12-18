@@ -21,13 +21,15 @@ Di TCOD, perintahnya pakai kata-kata Indonesia yang gampang diingat.
     KAKI:© 2026 BLOG TARNA - DIBUAT PAKE TCOD
 
 
-## File-nya Cuma 5!
+## File-nya Cuma 7!
 
 1. `kendali.html` - Dapur Ruang Kendali
 2. `tcod.html` - Dapur Beranda
 3. `gaya.tcod` - Baju / Gaya TCOD
 4. `ruangkendali.tcod` - Tulisan Ruang Kendali
 5. `beranda.tcod` - Tulisan Beranda
+6. `mesin.tcod` - otak
+7. `index.html` - kerangka web
 
 ## Fitur TCOD
 - ✅ Posting + Edit + Hapus + Preview
