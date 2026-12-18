@@ -1,29 +1,5 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8">
-<style>body{font-family:sans-serif;padding:15px;background:#fffbe6}input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff6600;color:white;border:none;padding:15px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:5px}button.hijau{background:green}.kotak{background:white;padding:15px;border-radius:12px;margin-top:10px}</style>
-</head><body>
-<h1>RUANGKENDALI</h1>
-<div class="kotak">
-<p>JUDUL:</p><input id="judul">
-<p>ISI:</p><textarea id="isi" rows="4"></textarea>
-<p>GAMBAR:</p><input type="file" id="fileGambar" accept="image/*"><img id="preview" style="width:100%;border-radius:10px;display:none">
-<button onclick="terbitkan()">🚀 TERBITKAN LANGSUNG KE BLOG</button>
-<button class="hijau" onclick="window.location.href='tcod.html'">LIHAT BLOG</button>
-</div>
-<script>
-let gbr="";
-document.getElementById("fileGambar").addEventListener("change",e=>{
-let r=new FileReader(); r.onload=()=>{gbr=r.result; document.getElementById("preview").src=gbr; document.getElementById("preview").style.display="block"}; r.readAsDataURL(e.target.files[0]);
-});
-function terbitkan(){
-let j=document.getElementById("judul").value;
-let i=document.getElementById("isi").value;
-let t=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-let berita={judul:j,isi:i,gambar:gbr,tanggal:t};
-let lama=JSON.parse(localStorage.getItem("berita_tcod")||"[]");
-lama.unshift(berita);
-localStorage.setItem("berita_tcod",JSON.stringify(lama));
-alert("BERHASIL TERBIT! Sekarang liat blog!");
-window.location.href="tcod.html";
-}
-</script></body></html>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>RUANGKENDALI</title></head>
+<body><div id="tampilan"></div>
+<script src="mesin-tcod.js"></script>
+<script>JALANKAN_TCOD("ruangkendali.tcod")</script>
+</body></html>
