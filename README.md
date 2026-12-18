@@ -27,8 +27,6 @@ Di TCOD, perintahnya pakai kata-kata Indonesia yang gampang diingat.
     TOMBOL BACA:🔊 BACAKAN
     KAKI:© 2026 BLOG TARNA - DIBUAT PAKE TCOD
 
-Gampang kan? Tidak ada `function`, tidak ada `const`, tidak ada kamus bule.
-Cuma `KEPALA:`, `TANDA:`, `KAKI:`.
 
 ## File-nya Cuma 5!
 
