@@ -7,9 +7,9 @@ let teks={KEPALA:"BLOG TARNA",TANDA:"",BACA:"🔊 BACAKAN",STOP:"⏹️ STOP",RU
 function potongParagrafTcod(teksIsi){
   return String(teksIsi||"").split("\n").map(p=>p.trim()).filter(p=>p!=="").map(p=>"<p class='paragrafTcod'>"+p+"</p>").join("");
 }
-async function ambilTcod(nama){ try{ let r=await fetch(nama); if(!r.ok) return ""; return await r.text(); }catch(e){ return ""; } }
 (async()=>{
-  let t=await ambilTcod("beranda.tcod"); if(!t) t=await ambilTcod("rumah.tcod");
+  let t="";
+  try{ let r=await fetch("beranda.tcod"); if(r.ok) t=await r.text(); }catch(e){}
   t.split("\n").forEach(b=>{
     if(b.startsWith("KEPALA:")) teks.KEPALA=b.replace("KEPALA:","");
     if(b.startsWith("TANDA:")) teks.TANDA=b.replace("TANDA:","");
