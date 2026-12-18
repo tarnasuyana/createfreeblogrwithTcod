@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>RUANGKENDALI</title>
+<style>
+body{font-family:sans-serif;padding:15px;background:#fffbe6;margin:0}
+.kepala{background:#ff6600;color:white;padding:20px;text-align:center;border-radius:0 0 15px 15px}
+.kotak{background:white;padding:15px;border-radius:12px;margin-top:15px;box-shadow:0 2px 5px #ddd}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#ff6600;color:white;border:none;padding:14px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:5px}
+button.biru{background:#007bff} img{width:100%;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="kepala"><h1 id="kepala">RUANGKENDALI</h1><p id="tanda"></p><p id="pengurus"></p></div>
+
+<div class="kotak">
+<h3>BUAT BERITA PAKE TCOD</h3>
+<p>JUDUL:</p><input id="judul" placeholder="Judul berita...">
+<p>ISI:</p><textarea id="isi" rows="4" placeholder="Isi berita..."></textarea>
+<p>GAMBAR:</p><input type="file" id="fileGambar" accept="image/*">
+<img id="preview" style="display:none">
+<p id="statusGambar"></p>
+<button onclick="buatTCOD()">BUAT TCOD BERITA</button>
+</div>
+
+<div class="kotak">
+<h3>HASIL TCOD - COPY KE rumah.tcod</h3>
+<textarea id="hasil" rows="8" readonly></textarea>
+<button class="biru" onclick="salin()">SALIN TCOD</button>
+<button onclick="window.location.href='tcod.html'">LIHAT BLOG</button>
+</div>
+
+<script>
+let gambarTCOD = "";
+// 1. BACA ruangkendali.tcod
+fetch("ruangkendali.tcod").then(r=>r.text()).then(t=>{
+  t.split("\n").forEach(baris=>{
+    if(baris.startsWith("KEPALA:")) document.getElementById("kepala").innerText=baris.replace("KEPALA:","");
+    if(baris.startsWith("TANDA JUDUL:")) document.getElementById("tanda").innerText=baris.replace("TANDA JUDUL:","");
+    if(baris.startsWith("PENGURUS:")) document.getElementById("pengurus").innerText="Pengurus: "+baris.replace("PENGURUS:","");
+  });
+});
+
+// 2. UPLOAD GAMBAR JADI LINK TCOD
+document.getElementById("fileGambar").addEventListener("change", function(e){
+  let file = e.target.files[0];
+  let reader = new FileReader();
+  reader.onload = function(){
+    gambarTCOD = reader.result;
+    document.getElementById("preview").src = gambarTCOD;
+    document.getElementById("preview").style.display="block";
+    document.getElementById("statusGambar").innerText="Gambar udah masuk! Nanti jadi GAMBAR: di TCOD";
+  };
+  reader.readAsDataURL(file);
+});
+
+// 3. BUAT TCOD
+function buatTCOD(){
+  let j=document.getElementById("judul").value;
+  let i=document.getElementById("isi").value;
+  let t=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  let tcod="BERITA\nJUDUL: "+j+"\n";
+  if(gambarTCOD) tcod+="GAMBAR: "+gambarTCOD+"\n";
+  tcod+="ISI: "+i+"\nTANGGAL: "+t+"\nSELESAI BERITA\n";
+  document.getElementById("hasil").value=tcod;
+}
+function salin(){
+  let h=document.getElementById("hasil"); h.select(); document.execCommand("copy");
+  alert("TCOD udah disalin! Paste di rumah.tcod!");
+}
+</script>
+</body>
+</html>
