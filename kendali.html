@@ -2,11 +2,62 @@
 <body><div id="tampilan"></div>
 <script>
 fetch("gaya.tcod").then(r=>r.text()).then(g=>{let s=document.createElement("style");s.innerHTML=g;document.head.appendChild(s);});
-const D=(id)=>document.getElementById(id); const G=(k)=>localStorage.getItem(k); const S=(k,v)=>localStorage.setItem(k,v);
-let daftar=JSON.parse(G("berita_tcod")||"[]"); let edit=-1; let blok=[{tipe:"ISI",isi:""}];
-function gambarB(){let h="";blok.forEach((b,i)=>{if(b.tipe=="ISI")h+="<div class='kotakTcod'><b>📝 TULISAN</b><textarea oninput=\"blok["+i+"].isi=this.value\" class='formTcod formBesarTcod'>"+(b.isi||"")+"</textarea><button onclick=\"blok.splice("+i+",1);gambarB()\" style='background:#ffdddd;color:#c00;padding:8px;border:none;border-radius:8px;margin-top:6px'>🗑️ HAPUS</button></div>";else h+="<div class='kotakTcod'><b>🖼️ GAMBAR</b><input value='"+(b.isi||"")+"' oninput=\"blok["+i+"].isi=this.value\" class='formTcod' placeholder='https://...'><button onclick=\"blok.splice("+i+",1);gambarB()\" style='background:#ffdddd;color:#c00;padding:8px;border:none;border-radius:8px;margin-top:6px'>🗑️ HAPUS</button></div>";});D("daftarBlok").innerHTML=h;}
-function gambarD(){let h="";if(daftar.length==0)h="<p>Belum ada berita.</p>";daftar.forEach((b,i)=>{let c="";let t=(b.blok||[]).find(x=>x.tipe=="ISI"&&x.isi);if(t)c=String(t.isi).substring(0,100);h+="<div class='kotakTcod'><h3>"+(b.judul||"")+"</h3><p>"+(c||"(Klik EDIT)")+"</p><small>"+(b.tanggal||"")+"</small><div style='display:flex;gap:8px;margin-top:10px'><button onclick=\"edit="+i+";D('judul').value=daftar["+i+"].judul;blok=JSON.parse(JSON.stringify(daftar["+i+"].blok));gambarB();window.scrollTo(0,0)\" class='tombolTcod tombolBiruTcod' style='flex:1'>✏️ EDIT</button><button onclick=\"if(confirm('Hapus?')){daftar.splice("+i+",1);S('berita_tcod',JSON.stringify(daftar));gambarD()}\" class='tombolTcod' style='flex:1;background:#f33'>🗑️ HAPUS</button></div></div>";});D("daftar").innerHTML=h;}
-D("tampilan").innerHTML='<div class="bungkusTcod"><h1 id="kepala" class="judulTcod">RUANGKENDALI</h1><p id="tanda" style="color:#555;font-size:13px"></p><div class="kotakTcod"><h3>BUAT BERITA BARU</h3><p>JUDUL:</p><input id="judul" class="formTcod" placeholder="Tulis judul..."><div id="daftarBlok"></div><div style="display:flex;gap:8px;margin-top:10px"><button onclick="blok.push({tipe:\'ISI\',isi:\'\' });gambarB()" class="tombolTcod tombolBiruTcod" style="flex:1">➕ TULISAN</button><button onclick="blok.push({tipe:\'GAMBAR\',isi:\'\' });gambarB()" class="tombolTcod tombolHijauTcod" style="flex:1">➕ GAMBAR</button></div><button onclick="let j=D(\'judul\').value;let ht=\'<h2>\'+j+\'</h2>\';blok.forEach(b=>{if(b.tipe==\'ISI\'&&b.isi)ht+=\'<p>\'+b.isi+\'</p>\';if(b.tipe==\'GAMBAR\'&&b.isi)ht+=\'<img src=\\\'+b.isi+\'\\\' style=\\\'width:100%\\\' >\'});D(\'areaPreview\').style.display=\'block\';D(\'isiPreview\').innerHTML=ht" class="tombolTcod tombolBiruTcod" style="margin-top:10px">👀 PREVIEW</button><button onclick="let j=D(\'judul\').value;if(!j){alert(\'Isi judul!\');return}let t=new Date().toLocaleDateString(\'id-ID\',{day:\'numeric\',month:\'long\',year:\'numeric\'});let br={judul:j,blok:JSON.parse(JSON.stringify(blok)),tanggal:t};if(edit==-1){daftar.unshift(br)}else{daftar[edit]=br;edit=-1}S(\'berita_tcod\',JSON.stringify(daftar));D(\'judul\').value=\'\';blok=[{tipe:\'ISI\',isi:\'\' }];gambarB();gambarD();alert(\'BERHASIL TERBIT!\')" class="tombolTcod tombolOrangeTcod" style="margin-top:8px">🚀 TERBITKAN</button></div><div id="areaPreview" style="display:none" class="kotakTcod"><h3>👀 PREVIEW</h3><div id="isiPreview"></div></div><div class="kotakTcod"><h3>DAFTAR BERITA</h3><div id="daftar"></div></div><button onclick="window.location.href=\'tcod.html\'" class="tombolTcod" style="background:green">👀 LIHAT BLOG</button></div>';
-fetch("ruangkendali.tcod").then(r=>r.text()).then(t=>{t.split("\n").forEach(b=>{if(b.startsWith("KEPALA:"))D("kepala").innerText=b.replace("KEPALA:","");if(b.startsWith("TANDA JUDUL:"))D("tanda").innerText=b.replace("TANDA JUDUL:","");});});
-gambarB();gambarD();
+const D=(id)=>document.getElementById(id);
+const G=(k)=>localStorage.getItem(k);
+const S=(k,v)=>localStorage.setItem(k,v);
+let daftar=JSON.parse(G("berita_tcod")||"[]");
+let edit=-1;
+let blok=[{tipe:"ISI",isi:""}];
+
+function gambarB(){
+  let h="";
+  blok.forEach((b,i)=>{
+    if(b.tipe=="ISI"){
+      h+="<div class='kotakTcod'><b>📝 TULISAN</b><textarea data-i='"+i+"' class='isiBlok formTcod formBesarTcod' placeholder='Tulis berita di sini...'>"+(b.isi||"")+"</textarea><button data-hapus='"+i+"' class='btnHapusBlok' style='background:#ffdddd;color:#c00;padding:8px;border:none;border-radius:8px;margin-top:6px'>🗑️ HAPUS BLOK</button></div>";
+    } else {
+      h+="<div class='kotakTcod'><b>🖼️ GAMBAR - Link</b><input data-i='"+i+"' class='isiBlok formTcod' value='"+(b.isi||"")+"' placeholder='https://.../foto.jpg'><button data-hapus='"+i+"' class='btnHapusBlok' style='background:#ffdddd;color:#c00;padding:8px;border:none;border-radius:8px;margin-top:6px'>🗑️ HAPUS BLOK</button></div>";
+    }
+  });
+  D("daftarBlok").innerHTML=h;
+  document.querySelectorAll(".isiBlok").forEach(el=>{ el.oninput=()=>{ blok[Number(el.getAttribute("data-i"))].isi=el.value; }; });
+  document.querySelectorAll(".btnHapusBlok").forEach(el=>{ el.onclick=()=>{ blok.splice(Number(el.getAttribute("data-hapus")),1); if(blok.length==0) blok=[{tipe:"ISI",isi:""}]; gambarB(); }; });
+}
+function gambarD(){
+  let h="";
+  if(daftar.length==0) h="<p>Belum ada berita.</p>";
+  daftar.forEach((b,i)=>{
+    let c=""; let t=(b.blok||[]).find(x=>x.tipe=="ISI"&&x.isi); if(t) c=String(t.isi).substring(0,100);
+    h+="<div class='kotakTcod'><h3>"+(b.judul||"")+"</h3><p>"+(c||"(Klik EDIT)")+"</p><small>"+(b.tanggal||"")+"</small><div style='display:flex;gap:8px;margin-top:10px'><button data-edit='"+i+"' class='btnEdit tombolTcod tombolBiruTcod' style='flex:1'>✏️ EDIT</button><button data-del='"+i+"' class='btnDel tombolTcod' style='flex:1;background:#f33'>🗑️ HAPUS</button></div></div>";
+  });
+  D("daftar").innerHTML=h;
+  document.querySelectorAll(".btnEdit").forEach(el=>{ el.onclick=()=>{ edit=Number(el.getAttribute("data-edit")); D("judul").value=daftar[edit].judul||""; blok=JSON.parse(JSON.stringify(daftar[edit].blok||[{tipe:"ISI",isi:""}])); gambarB(); window.scrollTo(0,0); }; });
+  document.querySelectorAll(".btnDel").forEach(el=>{ el.onclick=()=>{ let idx=Number(el.getAttribute("data-del")); if(confirm("Yakin hapus: "+daftar[idx].judul+" ?")){ daftar.splice(idx,1); S("berita_tcod",JSON.stringify(daftar)); gambarD(); } }; });
+}
+function previewTcod(){
+  let j=D("judul").value;
+  let ht="<h2>"+j+"</h2>";
+  blok.forEach(b=>{ if(b.tipe=="ISI"&&b.isi) ht+="<p>"+b.isi+"</p>"; if(b.tipe=="GAMBAR"&&b.isi) ht+="<img src='"+b.isi+"' style='width:100%;border-radius:10px'>"; });
+  D("areaPreview").style.display="block";
+  D("isiPreview").innerHTML=ht;
+  D("areaPreview").scrollIntoView({behavior:"smooth"});
+}
+function terbitTcod(){
+  let j=D("judul").value;
+  if(!j){ alert("Isi judul dulu!"); return; }
+  let t=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  let br={judul:j, blok:JSON.parse(JSON.stringify(blok)), tanggal:t};
+  if(edit==-1){ daftar.unshift(br); alert("BERHASIL TERBIT!"); }
+  else { daftar[edit]=br; alert("BERHASIL DIEDIT!"); edit=-1; }
+  S("berita_tcod",JSON.stringify(daftar));
+  D("judul").value=""; blok=[{tipe:"ISI",isi:""}];
+  gambarB(); gambarD();
+}
+
+D("tampilan").innerHTML='<div class="bungkusTcod"><h1 id="kepala" class="judulTcod">RUANGKENDALI</h1><p id="tanda" style="color:#555;font-size:13px"></p><div class="kotakTcod"><h3>BUAT BERITA BARU</h3><p>JUDUL:</p><input id="judul" class="formTcod" placeholder="Tulis judul..."><div id="daftarBlok"></div><div style="display:flex;gap:8px;margin-top:10px"><button id="btnTulisan" class="tombolTcod tombolBiruTcod" style="flex:1">➕ TAMBAH TULISAN</button><button id="btnGambar" class="tombolTcod tombolHijauTcod" style="flex:1">➕ TAMBAH GAMBAR</button></div><button id="btnPreview" class="tombolTcod tombolBiruTcod" style="margin-top:10px">👀 PREVIEW DULU</button><button id="btnTerbit" class="tombolTcod tombolOrangeTcod" style="margin-top:8px">🚀 TERBITKAN</button></div><div id="areaPreview" style="display:none" class="kotakTcod"><h3>👀 PREVIEW</h3><div id="isiPreview"></div></div><div class="kotakTcod"><h3>DAFTAR BERITA</h3><div id="daftar"></div></div><button onclick="window.location.href=\'tcod.html\'" class="tombolTcod" style="background:green">👀 LIHAT BLOG</button></div>';
+fetch("ruangkendali.tcod").then(r=>r.text()).then(t=>{ t.split("\n").forEach(b=>{ if(b.startsWith("KEPALA:")) D("kepala").innerText=b.replace("KEPALA:",""); if(b.startsWith("TANDA JUDUL:")) D("tanda").innerText=b.replace("TANDA JUDUL:",""); }); });
+D("btnTulisan").onclick=()=>{ blok.push({tipe:"ISI",isi:""}); gambarB(); };
+D("btnGambar").onclick=()=>{ blok.push({tipe:"GAMBAR",isi:""}); gambarB(); };
+D("btnPreview").onclick=previewTcod;
+D("btnTerbit").onclick=terbitTcod;
+gambarB(); gambarD();
 </script></body></html>
