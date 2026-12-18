@@ -11,6 +11,14 @@ Di TCOD, perintahnya pakai kata-kata Indonesia yang gampang diingat.
 - **Bahasa:** TCOD (Tarnacodes)
 - **Tahun:** 2026
 - **Tujuan:** Bikin komputer ngerti Bahasa Indonesia
+- # TCOD - Tarnacodes
+
+## 🌐 LIHAT BLOG NYA LANGSUNG! KLIK DI SINI!
+
+**👉 Beranda:** https://tarnasuyana.github.io/createfreeblogwithTcod/tcod.html
+**👉 Ruang Kendali:** https://tarnasuyana.github.io/createfreeblogwithTcod/kendali.html
+
+---
 
 ## Contoh Bahasa TCOD
 
