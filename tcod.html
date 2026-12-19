@@ -1,36 +1,59 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body><div id="tampilan"></div>
-<script>
-fetch("gaya.tcod").then(r=>r.text()).then(g=>{let s=document.createElement("style");s.innerHTML=g;document.head.appendChild(s);});
-const D=(id)=>document.getElementById(id);
-let teks={KEPALA:"BLOG TARNA",TANDA:"",BACA:"🔊 BACAKAN",STOP:"⏹️ STOP",RUANG:"🔧 RUANGKENDALI",KOSONG:"Belum ada berita.",KAKI:"© 2026 BLOG TARNA - DIBUAT PAKE TCOD"};
-function potongParagrafTcod(teksIsi){
-  return String(teksIsi||"").split("\n").map(p=>p.trim()).filter(p=>p!=="").map(p=>"<p class='paragrafTcod'>"+p+"</p>").join("");
+<script src="https://tarna.ai.id/tcod.js"></script>
+<script type="text/tcod">
+AMBILFILETcod("gaya.tcod").then(r=>r.text()).then(g=>{
+  UBAHTcod s = DCETcod("style");
+  s.innerHTML = g;
+  document.head.appendChild(s);
+});
+
+UBAHTcod teks = {KEPALA:"BLOG TARNA",TANDA:"",BACA:"🔊 BACAKAN",STOP:"⏹️ STOP",RUANG:"🔧 RUANGKENDALI",KOSONG:"Belum ada berita.",KAKI:"© 2026 BLOG TARNA - DIBUAT PAKE TCOD"};
+
+FTcod potongParagrafTcod(teksIsi){
+  RTcod String(teksIsi||"").split("\n").map(p=>p.trim()).filter(p=>p!=="").map(p=>"<p class='paragrafTcod'>"+p+"</p>").join("");
 }
-(async()=>{
-  let t="";
-  try{ let r=await fetch("beranda.tcod"); if(r.ok) t=await r.text(); }catch(e){}
+
+AMBILFILETcod("beranda.tcod").then(r=>r.text()).then(t=>{
   t.split("\n").forEach(b=>{
-    if(b.startsWith("KEPALA:")) teks.KEPALA=b.replace("KEPALA:","");
-    if(b.startsWith("TANDA:")) teks.TANDA=b.replace("TANDA:","");
-    if(b.startsWith("TOMBOL BACA:")) teks.BACA=b.replace("TOMBOL BACA:","");
-    if(b.startsWith("TOMBOL RUANGKENDALI:")) teks.RUANG=b.replace("TOMBOL RUANGKENDALI:","");
-    if(b.startsWith("TULISAN KOSONG:")) teks.KOSONG=b.replace("TULISAN KOSONG:","");
-    if(b.startsWith("KAKI:")) teks.KAKI=b.replace("KAKI:","");
+    JIKATcod(b.startsWith("KEPALA:")) teks.KEPALA=b.replace("KEPALA:","");
+    JIKATcod(b.startsWith("TANDA:")) teks.TANDA=b.replace("TANDA:","");
+    JIKATcod(b.startsWith("TOMBOL BACA:")) teks.BACA=b.replace("TOMBOL BACA:","");
+    JIKATcod(b.startsWith("TOMBOL RUANGKENDALI:")) teks.RUANG=b.replace("TOMBOL RUANGKENDALI:","");
+    JIKATcod(b.startsWith("TULISAN KOSONG:")) teks.KOSONG=b.replace("TULISAN KOSONG:","");
+    JIKATcod(b.startsWith("KAKI:")) teks.KAKI=b.replace("KAKI:","");
   });
-  let daftar=JSON.parse(localStorage.getItem("berita_tcod")||"[]");
-  let h='<div class="kepalaTcod">'+teks.KEPALA+'</div><div class="bungkusTcod"><p style="text-align:center;color:#555;font-size:13px">'+teks.TANDA+'</p><div id="daftar"></div><button onclick="window.location.href=\'kendali.html\'" class="tombolTcod" style="background:#333;margin-top:12px">'+teks.RUANG+'</button><p style="text-align:center;color:#888;font-size:12px;margin-top:16px">'+teks.KAKI+'</p></div>';
-  D("tampilan").innerHTML=h;
-  let dh="";
-  if(daftar.length==0) dh="<div class='kotakTcod'><p>"+teks.KOSONG+"</p></div>";
+
+  UBAHTcod daftar = JSON.parse(AMBILTcod("berita_tcod")||"[]");
+  DGTcod("tampilan").innerHTML = '<div class="kepalaTcod">'+teks.KEPALA+'</div><div class="bungkusTcod"><p style="text-align:center;color:#555;font-size:13px">'+teks.TANDA+'</p><div id="daftar"></div><button onclick="window.location.href=\'kendali.html\'" class="tombolTcod" style="background:#333;margin-top:12px">'+teks.RUANG+'</button><p style="text-align:center;color:#888;font-size:12px;margin-top:16px">'+teks.KAKI+'</p></div>';
+
+  UBAHTcod dh = "";
+  JIKATcod(daftar.length==0) dh = "<div class='kotakTcod'><p>"+teks.KOSONG+"</p></div>";
   daftar.forEach((b,idx)=>{
-    let isi="";
-    (b.blok||[]).forEach(x=>{ if(!x||!x.isi) return; if(x.tipe=="ISI") isi+=potongParagrafTcod(x.isi); if(x.tipe=="GAMBAR") isi+="<img src='"+x.isi+"' style='width:100%;border-radius:10px;margin:8px 0'>"; });
-    if(!isi) isi="<p>(Klik EDIT di Ruangkendali)</p>";
-    dh+="<div class='kotakTcod'><h2 class='judulTcod'>"+(b.judul||"")+"</h2>"+isi+"<div style='display:flex;gap:8px'><button data-baca='"+idx+"' class='btnBaca tombolTcod tombolBiruTcod' style='flex:1'>"+teks.BACA+"</button><button data-stop='"+idx+"' class='btnStop tombolTcod' style='flex:1;background:#333'>"+teks.STOP+"</button></div><br><small style='color:#888'>"+(b.tanggal||"")+"</small></div>";
+    UBAHTcod isi = "";
+    (b.blok||[]).forEach(x=>{
+      JIKATcod(!x||!x.isi) RTcod;
+      JIKATcod(x.tipe=="ISI") isi += potongParagrafTcod(x.isi);
+      JIKATcod(x.tipe=="GAMBAR") isi += "<img src='"+x.isi+"' style='width:100%;border-radius:10px;margin:8px 0'>";
+    });
+    JIKATcod(!isi) isi = "<p>(Klik EDIT di Ruangkendali)</p>";
+    dh += "<div class='kotakTcod'><h2 class='judulTcod'>"+(b.judul||"")+"</h2>"+isi+"<div style='display:flex;gap:8px'><button data-baca='"+idx+"' class='btnBaca tombolTcod tombolBiruTcod' style='flex:1'>"+teks.BACA+"</button><button data-stop='"+idx+"' class='btnStop tombolTcod' style='flex:1;background:#333'>"+teks.STOP+"</button></div><br><small style='color:#888'>"+(b.tanggal||"")+"</small></div>";
   });
-  D("daftar").innerHTML=dh;
-  document.querySelectorAll(".btnBaca").forEach(el=>{ el.onclick=()=>{ speechSynthesis.cancel(); let b=daftar[Number(el.getAttribute("data-baca"))]; let tb=(b.judul||"")+". "; (b.blok||[]).forEach(x=>{ if(x.tipe=="ISI") tb+=x.isi+" "; }); let u=new SpeechSynthesisUtterance(tb); u.lang="id-ID"; speechSynthesis.speak(u); }; });
-  document.querySelectorAll(".btnStop").forEach(el=>{ el.onclick=()=>{ speechSynthesis.cancel(); alert("Suara dihentikan!"); }; });
-})();
+  DGTcod("daftar").innerHTML = dh;
+
+  DQSTcod(".btnBaca").forEach(el=>{
+    el.onclick = ()=>{
+      SUARATcod.cancel();
+      UBAHTcod b = daftar[Number(el.getAttribute("data-baca"))];
+      UBAHTcod tb = (b.judul||"")+". ";
+      (b.blok||[]).forEach(x=>{ JIKATcod(x.tipe=="ISI") tb += x.isi+" "; });
+      UBAHTcod u = BARUTcod UCAPTcod(tb);
+      u.lang = "id-ID";
+      SUARATcod.speak(u);
+    };
+  });
+  DQSTcod(".btnStop").forEach(el=>{
+    el.onclick = ()=>{ SUARATcod.cancel(); KASIH_TAUTcod("Suara dihentikan!"); };
+  });
+});
 </script></body></html>
